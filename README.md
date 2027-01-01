@@ -1,58 +1,40 @@
-🕌 Medina Rush — 3D Moroccan Endless Runner
+# Medina Rush
 
+[Play in your browser](https://adamettossain-dev.github.io/subway-marocain/)
 
+Choose Adam or Salma and race through a Moroccan medina as day turns to night. Jump onto taxi roofs, roll under rugs and collect dirhams. Mint tea boosts your score and the zellige skateboard protects you from a collision.
 
-Medina Rush is a fast-paced, Moroccan-themed 3D endless runner browser game inspired by Subway Surfers. Sprint through the vibrant alleys of a traditional Moroccan Medina, dodge oncoming Petit Taxis and buses, surf across vehicle roofs, and outrun an angry Souk merchant while neighbors shout in Darija from their balconies!
+## Run locally
 
-✨ Features
+Use a WebGL-capable browser. From the repository root, run `python -m http.server 8000` and visit [localhost:8000](http://localhost:8000). Serving over HTTP lets the game load its voice clips. Three.js and the display font are bundled locally. There is no build step.
 
-• Authentic Moroccan Atmosphere:
-	• Traditional Zellige mosaic tracks, terracotta Medina architecture, horseshoe arches, brass lanterns, and distant silhouettes of the Koutoubia minaret and Atlas Mountains.
-	• Dynamic Day-to-Night Cycle transitioning smoothly from a warm golden sunset to a starry moonlit night with glowing street lanterns.
-• Playable Characters & Comedic Chase:
-	• Choose between Adam (wearing a red Tarbouche and modern streetwear Djellaba) and Salma (wearing a stylish Moroccan tunic and headscarf).
-	• Outrun a hilarious Souk Merchant (Moul L-7anout) chasing you after an opening market cutscene.
-• Moroccan Vehicles & Parkour Physics:
-	• Dodge oncoming Petit Taxis, Grand Taxis, and City Buses, or use wooden ramps to climb and leap across vehicle roofs.
-	• Perform smooth 3D parkour rolls under hanging Berber carpets (Zarbiya) and jump over stacked clay Tagines.
-• Power-Ups & Combos:
-	• Collect spinning Moroccan Dirham coins to build score multipliers.
-	• Ride the Zellige Skateboard for extra speed and crash protection, or grab Moroccan Mint Tea (Atay) for a 2x score boost.
-• Darija Voice Lines & Custom Audio:
-	• Features authentic Moroccan Darija voice callouts from the chasing merchant and Medina neighbors.
-	• Built-in Moroccan Gnawa/Chaabi procedural groove, plus an offline custom .mp3 music uploader and customizable keyboard controls in the Settings menu.
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Change lanes | ← / → or A / D | Swipe left or right |
+| Jump | ↑, W or Space | Swipe up |
+| Roll | ↓ or S | Swipe down |
+| Skateboard | E | Tap the board |
+| Pause | Escape | Tap pause |
 
-🎮 Controls
+Open Settings to remap controls or choose a local music file.
 
+## Find your way around
 
-Action	Desktop Keys (Customizable in Settings)	Mobile / Touch
-Move Left / Right
-	Arrow Left / Arrow Right or A / D	Swipe Left / Right
-Jump
-	Arrow Up / W / Space	Swipe Up
-3D Roll / Slide
-	Arrow Down / S	Swipe Down
-Activate Skateboard
-	E (or click HUD icon)	Tap HUD Skate Icon
-Pause
-	P / Esc	Tap Pause (||)
+`index.html` contains the menus, HUD and canvases. It loads classic scripts in dependency order. Keep `assets/vendor/three.min.js` before the game scripts and `main.js` last.
 
-🎮 ControlsExporter vers Sheets
+| Under `assets/js/` | Responsibility |
+| --- | --- |
+| `world.js`, `characters.js`, `obstacles.js` | Street geometry, runners, vehicles and pickups |
+| `run.js` | Run state, obstacle placement, scoring and menu transitions |
+| `controls.js`, `physics.js` | Input bindings, movement and collisions |
+| `audio.js` | Sound, music and Darija voice clips |
+| `effects.js`, `render.js` | Visual effects, camera and lighting |
+| `main.js` | Scene setup, frame loop and adaptive resolution |
 
-📁 Project Structure
+The interface styles live in `assets/css/style.css`. The five voice clips stay at the repository root. See [third-party notices](THIRD_PARTY_NOTICES.txt) for Three.js and Racing Sans One.
 
-Afficher le code
-Télécharger le diagramme au format SVG
+## Before publishing
 
-🚀 Run Locally
+Switch runners, open Settings and start a run. Check movement, jumping, rolling, pause, resume and restart. On a phone, check swipe controls and screen rotation. Verify that the voice clips load and the console stays clear.
 
-Because the game preloads local .mp3 audio files, serve the folder using a local web server (such as VS Code Live Server or Python):
-bash
-# Using Python 3
-python -m http.server 8000
-Utilisez le code avec précaution.
-Then open http://localhost:8000 in your browser.
-
-👨‍💻 Author
-
-Created by Ettossain
+Created by [Adam Ettossain](https://github.com/adamettossain-dev).
