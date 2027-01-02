@@ -20,7 +20,7 @@ Open Settings to remap controls or choose a local music file.
 
 ## Find your way around
 
-`index.html` contains the menus, HUD and canvases. It loads classic scripts in dependency order. Keep `assets/vendor/three.min.js` before the game scripts and `main.js` last.
+`index.html` contains the menus, HUD and canvases. The startup check in `assets/js/startup.js` loads the scripts from the HTML template in dependency order once WebGL is available. Keep `assets/vendor/three.min.js` before the game scripts and `main.js` last.
 
 | Under `assets/js/` | Responsibility |
 | --- | --- |

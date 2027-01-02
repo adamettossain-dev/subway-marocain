@@ -33,7 +33,7 @@
   <div id="power" hidden></div>
   <div id="bubble" class="callout" hidden></div>
   <div id="neighbor" class="callout" hidden></div>
-  <main id="menu">
+  <main id="menu" inert>
     <h1 id="title"><span data-name="MEDINA">MEDINA</span><span data-name="RUSH">RUSH</span>
       <svg viewBox="0 0 32 32">
         <path id="star" d="M16 0 21 6 29 5 28 13 33 19 25 22 23 30 16 26 9 30 7 22 -1 19 4 13 3 5 11 6Z" fill="#04867c" stroke="#52262c" stroke-width="3" />
@@ -61,7 +61,7 @@
     <footer><span class="keys"><kbd>←</kbd><kbd>→</kbd> Move</span><span class="keys"><kbd>↑</kbd><kbd>Space</kbd> Jump</span><span class="keys"><kbd>↓</kbd> Roll</span><span class="touch">Swipe to move, jump & roll · Double-tap to skate</span></footer>
     <div id="credit">Created by <strong>Ettossain</strong></div>
   </main>
-  <div id="tools"><button id="settings" title="Controls / Configuration" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true">
+  <div id="tools" inert><button id="settings" title="Controls / Configuration" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true">
         <g fill="none" stroke="currentColor">
           <circle cx="12" cy="12" r="7" stroke-width="4" />
           <path d="M12 0v5m0 14v5M0 12h5m14 0h5M3.5 3.5 7 7m10 10 3.5 3.5m0-17L17 7M7 17l-3.5 3.5" stroke-width="4" />
@@ -96,17 +96,26 @@
   </dialog>
   <!-- Three.js and Racing Sans One licenses: THIRD_PARTY_NOTICES.txt -->
 
-  <script src="./assets/vendor/three.min.js"></script>
-  <script src="./assets/js/audio.js"></script>
-  <script src="./assets/js/world.js"></script>
-  <script src="./assets/js/characters.js"></script>
-  <script src="./assets/js/obstacles.js"></script>
-  <script src="./assets/js/run.js"></script>
-  <script src="./assets/js/controls.js"></script>
-  <script src="./assets/js/physics.js"></script>
-  <script src="./assets/js/effects.js"></script>
-  <script src="./assets/js/render.js"></script>
-  <script src="./assets/js/main.js"></script>
+  <section id="startup" role="status">
+    <strong>Medina Rush</strong>
+    <p id="statusText">Loading the medina…</p>
+    <button id="retry" hidden>Try again</button>
+  </section>
+
+  <template id="scripts">
+    <script src="./assets/vendor/three.min.js"></script>
+    <script src="./assets/js/audio.js"></script>
+    <script src="./assets/js/world.js"></script>
+    <script src="./assets/js/characters.js"></script>
+    <script src="./assets/js/obstacles.js"></script>
+    <script src="./assets/js/run.js"></script>
+    <script src="./assets/js/controls.js"></script>
+    <script src="./assets/js/physics.js"></script>
+    <script src="./assets/js/effects.js"></script>
+    <script src="./assets/js/render.js"></script>
+    <script src="./assets/js/main.js"></script>
+  </template>
+  <script src="./assets/js/startup.js"></script>
 </body>
 
 </html>

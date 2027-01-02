@@ -1038,3 +1038,35 @@ small {
     bottom: 4%
   }
 }
+
+#startup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 20px;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #246266, #12273a 82%);
+}
+
+#startup strong {
+  font: clamp(30px, 8vw, 62px) Racing, sans-serif;
+  color: #ffda71;
+  text-shadow: 0 4px #441d31;
+}
+
+#statusText {
+  max-width: 36ch;
+  font: 500 17px/1.5 Arial, sans-serif;
+}
+
+#startup button {
+  padding: 10px 20px;
+  border-radius: 22px;
+  background: #ffda71;
+  color: #481325;
+  font: 20px Racing, sans-serif;
+  cursor: pointer;
+}
